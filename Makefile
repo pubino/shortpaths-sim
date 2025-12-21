@@ -36,8 +36,7 @@ MAIN_CLASS := network.shortpaths.ShortPaths
 
 # Source files
 SOURCES := \
-	network/shortpaths/ShortPaths.java \
-	myutil/AppletFrame.java
+	network/shortpaths/ShortPaths.java
 
 # App bundle settings
 APP_NAME := ShortestPaths
@@ -58,7 +57,7 @@ $(JAR_FILE): $(SOURCES)
 	@mkdir -p $(BUILD_DIR) $(DIST_DIR)
 	$(JAVAC) -d $(BUILD_DIR) -sourcepath . $(JAVAC_FLAGS) $(SOURCES)
 	@echo "=== Creating JAR file ==="
-	cd $(BUILD_DIR) && $(JAR) cfe $(JAR_FILE) $(MAIN_CLASS) network/ myutil/
+	cd $(BUILD_DIR) && $(JAR) cfe $(JAR_FILE) $(MAIN_CLASS) network/
 	@echo "Build complete: $(JAR_FILE)"
 
 # Build macOS .app bundle (unsigned)

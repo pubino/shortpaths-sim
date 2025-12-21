@@ -100,8 +100,3 @@ Dijkstra's algorithm finds shortest paths from a source node to all other nodes:
    - If a shorter path is found, update the parent pointer
 
 The algorithm maintains a shortest path tree, shown in red in the visualization.
-
-## License
-
-Copyright 1997, Princeton University.
-Based on original work by Robert Vanderbei.

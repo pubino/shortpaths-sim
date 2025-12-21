@@ -1,49 +1,25 @@
 package network.shortpaths;
 
 import java.awt.*;
-import java.applet.*;
+import java.awt.event.*;
 import java.awt.image.*;
 import java.util.*;
-import java.net.*;
 
-import myutil.*;
-
-public class ShortPaths extends Applet
+public class ShortPaths
 {
-	NetFrame nf;
-
 	public static void main(String[] args) {
-		new AppletFrame(new ShortPaths(), 120, 100);
+		NetFrame nf = new NetFrame();
+		nf.setTitle("Shortest Paths - Dijkstra's Algorithm");
+		nf.C.setVisible(false);
+		nf.c.setVisible(false);
+		nf.cOk.setVisible(false);
+		nf.addWindowListener(new WindowAdapter() {
+			public void windowClosing(WindowEvent e) {
+				System.exit(0);
+			}
+		});
+		nf.setVisible(true);
 	}
-
-	public void init()
-	{
-		setLayout(new FlowLayout(FlowLayout.LEFT));
-		setFont(new Font("Courier",Font.BOLD,12));
-		Color gray = new Color(153,153,153);
-		setBackground(Color.gray);
-		add(new Button("Go Wandering"));
-	}
-
-	public boolean action(Event evt, Object arg)
-	{
-		if (arg.equals("Go Wandering")) {
-			nf = new NetFrame();
-			nf.show();
-			nf.C.hide();
-			nf.c.hide();
-			nf.cOk.hide();
-		} else {
-			return super.action(evt, arg);
-		}
-		return true;
-	}
-
-        public boolean handleEvent(Event evt)
-        {
-                if (evt.id == Event.WINDOW_DESTROY) nf.dispose();
-                return super.handleEvent(evt);
-        }
 }
 
 class Node

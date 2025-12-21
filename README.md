@@ -1,6 +1,6 @@
 # Shortest Paths Simulator
 
-Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps).
+Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#shortpaths-sim).
 
 An interactive Java application for visualizing Dijkstra's shortest path algorithm. Originally developed by Robert Vanderbei, Princeton University (1997).
 

@@ -21,3 +21,11 @@ dist/
 
 # Logs
 *.log
+
+# Browser build and local development
+.env*
+node_modules/
+__pycache__/
+*.db
+build/
+.venv/

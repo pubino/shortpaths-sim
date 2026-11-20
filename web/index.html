@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Shortest Paths</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><a href="https://pubino.github.io/vanderbei-apps/#shortpaths-sim">Vanderbei’s applications</a> · Princeton University</p>
+      <h1>Shortest Paths</h1>
+      <p class="intro">Build a directed network, assign travel times, and step through Dijkstra’s algorithm to find paths toward node <strong>a</strong>.</p>
+    </header>
+    <section class="panel" aria-labelledby="network-title">
+      <h2 id="network-title">Network</h2>
+      <fieldset id="controls" disabled>
+        <legend class="sr-only">Network editing and search</legend>
+        <div class="workspace">
+          <div class="graph">
+            <canvas id="graph" width="1060" height="600" aria-label="Directed network. Click to add or link nodes, or drag a node to move it."></canvas>
+            <p class="hint">Click a node, then click another node or an empty spot to connect them. Drag to move a node.</p>
+            <div class="actions">
+              <button id="setup" type="button">Setup Dijkstra</button>
+              <button id="step" type="button" class="secondary" disabled>Step Dijkstra</button>
+            </div>
+            <p class="hint key"><span class="candidate">Tentative arc</span><span class="tree">Final tree arc</span></p>
+          </div>
+          <div class="tools">
+            <form id="generate-form">
+              <fieldset>
+                <legend>Random network</legend>
+                <div class="fields">
+                  <label>Nodes<input id="size" type="number" min="1" max="19" value="7" required></label>
+                  <label>Seed<input id="seed" type="number" min="-2147483648" max="2147483647" placeholder="Random"></label>
+                </div>
+                <div class="actions">
+                  <button>Generate network</button>
+                  <button id="weights" type="button" class="secondary">Randomize times</button>
+                </div>
+              </fieldset>
+            </form>
+            <form id="link-form">
+              <fieldset>
+                <legend>Link two nodes</legend>
+                <div class="fields">
+                  <div class="field"><label for="tail">From</label><select id="tail"></select></div>
+                  <div class="field"><label for="head">To</label><select id="head"></select></div>
+                </div>
+                <div class="actions">
+                  <label class="checkbox"><input id="both" type="checkbox" checked> Two-way</label>
+                  <button id="link" class="secondary">Add link</button>
+                </div>
+              </fieldset>
+            </form>
+            <form id="times">
+              <fieldset>
+                <legend>Travel times</legend>
+                <div class="fields">
+                  <div class="field"><label for="arc">Arc</label><select id="arc"></select></div>
+                  <label>Travel time<input id="time" type="number" min="0" max="1000000" required></label>
+                </div>
+                <div class="actions">
+                  <button id="set-time" class="secondary">Set time</button>
+                  <button id="zero" type="button" class="secondary">Clear times</button>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="undo" type="button" class="secondary">Undo edit</button>
+          <button id="clear" type="button" class="secondary">Reset network</button>
+        </div>
+      </fieldset>
+      <p id="status" class="hint" role="status">Loading the Python engine…</p>
+      <p id="error" role="alert" hidden></p>
+      <button id="retry" type="button" class="secondary" hidden>Reload</button>
+    </section>
+
+    <section class="panel" id="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">Distances to a</h2>
+      <div class="table-wrap">
+        <table aria-labelledby="results-title">
+          <thead><tr><th scope="col">Node</th><th scope="col">Travel time</th><th scope="col">Next node</th><th scope="col">State</th></tr></thead>
+          <tbody id="distances"></tbody>
+        </table>
+      </div>
+      <p id="limit-note" class="hint" hidden>As in the Java app, the search only settles distances below the sum of all arc times.</p>
+    </section>
+    <footer>
+      <p>Based on Robert Vanderbei’s original Java application. Python runs in your browser via
+        <a href="https://pyodide.org/">Pyodide</a>. <a href="https://github.com/pubino/shortpaths-sim">Source on GitHub</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
